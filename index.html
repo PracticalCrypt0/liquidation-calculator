@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futures Liquidation Calculator — Leverage & Margin Price Calculator</title>
+  <meta name="description" content="Calculate the exact liquidation price for Long or Short futures positions. Supports Isolated & Cross margin, leverage up to 125x, fees, MMR and funding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="liquidation-calculator">
+    <div class="pcrypt-calc-header">
+      <h1>Futures Liquidation Calculator</h1>
+    </div>
+
+    <div class="liquidation-calculator-container">
+      <div class="liquidation-calculator-card">
+        <div class="section-title">Main Parameters</div>
+
+        <!-- Direction -->
+        <div class="row">
+          <div class="field full">
+            <label>Direction</label>
+            <div class="toggle-group" id="directionToggle">
+              <button type="button" class="toggle-btn active long" data-value="long">Long</button>
+              <button type="button" class="toggle-btn" data-value="short">Short</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Margin Mode -->
+        <div class="row">
+          <div class="field full">
+            <label>Margin Mode</label>
+            <div class="toggle-group" id="marginModeToggle">
+              <button type="button" class="toggle-btn active" data-value="isolated">Isolated</button>
+              <button type="button" class="toggle-btn" data-value="cross">Cross</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entry Price + Margin -->
+        <div class="row">
+          <div class="field">
+            <label for="entryPrice">Entry Price ($)</label>
+            <input type="number" id="entryPrice" value="" min="0" step="any" placeholder="e.g. 50000">
+          </div>
+          <div class="field">
+            <label for="margin">Position Margin ($)</label>
+            <input type="number" id="margin" value="" min="0" step="any" placeholder="e.g. 100">
+          </div>
+        </div>
+
+        <!-- Wallet Balance (Cross only) -->
+        <div class="row hidden" id="walletRow">
+          <div class="field full">
+            <label for="walletBalance">Total Futures Wallet Balance ($)</label>
+            <input type="number" id="walletBalance" value="" min="0" step="any" placeholder="e.g. 1000">
+            <div class="error-msg" id="walletError">Wallet balance cannot be lower than position margin</div>
+          </div>
+        </div>
+
+        <!-- Leverage -->
+        <div class="row">
+          <div class="field full">
+            <label>Leverage</label>
+            <div class="leverage-wrap">
+              <input type="range" id="leverageSlider" min="1" max="125" value="10" step="1">
+              <input type="number" id="leverageInput" class="leverage-value" value="10" min="1" max="125" step="1">
+              <span class="leverage-x">x</span>
+            </div>
+            <div class="presets" id="leveragePresets">
+              <button type="button" class="preset-btn" data-value="5">5x</button>
+              <button type="button" class="preset-btn active" data-value="10">10x</button>
+              <button type="button" class="preset-btn" data-value="20">20x</button>
+              <button type="button" class="preset-btn" data-value="50">50x</button>
+              <button type="button" class="preset-btn" data-value="100">100x</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced -->
+        <details>
+          <summary>Fees &amp; Exchange Parameters</summary>
+          <div class="advanced-grid">
+            <div class="field">
+              <label for="feeOpen">Opening Fee (%)</label>
+              <input type="number" id="feeOpen" value="0.05" min="0" step="0.01">
+            </div>
+            <div class="field">
+              <label for="feeClose">Closing / Liquidation Fee (%)</label>
+              <input type="number" id="feeClose" value="0.05" min="0" step="0.01">
+            </div>
+            <div class="field">
+              <label for="mmr">Maintenance Margin Rate MMR (%)</label>
+              <input type="number" id="mmr" value="0.5" min="0" step="0.01">
+            </div>
+            <div class="field">
+              <label for="funding">Accumulated Funding ($)</label>
+              <input type="number" id="funding" value="0" step="any" placeholder="0">
+              <div class="hint">Use + for fees paid, − for funding received</div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Results -->
+      <div class="results" id="results">
+        <div class="result-main">
+          <div class="result-label">Liquidation Price</div>
+          <div class="result-value" id="liqPrice">—</div>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Distance to Liquidation</div>
+            <div class="metric-value" id="distance">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Position Size</div>
+            <div class="metric-value" id="volume">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Fees Paid</div>
+            <div class="metric-value" id="feesLoss">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Maximum Risk</div>
+            <div class="metric-value" id="maxRisk">—</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="powered">Powered by <a href="https://practicalcrypto.net" style="color: inherit;">Practical Crypto</a></p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
